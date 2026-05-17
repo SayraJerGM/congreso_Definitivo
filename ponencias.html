@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponencias - Congreso 2026</title>
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+.modal-overlay {
+  display: none; position: fixed; top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,.55); z-index: 100; justify-content: center; align-items: center;
+}
+.modal-overlay.visible { display: flex; }
+.modal-box {
+  background: white; border-radius: 14px; padding: 36px 30px;
+  max-width: 440px; width: 90%; position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  animation: popIn .25s ease;
+}
+@keyframes popIn { from { transform: scale(.85); opacity:0; } to { transform: scale(1); opacity:1; } }
+.modal-close {
+  position: absolute; top: 12px; right: 16px;
+  font-size: 24px; cursor: pointer; color: #888;
+  background: none; border: none;
+}
+.modal-close:hover { color: #e53935; }
+.modal-box h3 { color: #1a1a2e; margin: 0 0 12px; font-size: 20px; }
+.modal-box p  { color: #555; line-height: 1.6; margin: 6px 0; }
+.modal-badge  {
+  display: inline-block; background: #00bcd4; color: white;
+  padding: 3px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;
+  margin-bottom: 14px;
+}
+/* Filtro jQuery */
+.filtros { text-align: center; padding: 20px 40px 0; }
+.filtros button {
+  background: white; border: 2px solid #00bcd4; color: #00bcd4;
+  padding: 7px 20px; margin: 4px; border-radius: 20px;
+  cursor: pointer; font-size: 14px; font-weight: bold; transition: .2s;
+}
+.filtros button.activo,
+.filtros button:hover { background: #00bcd4; color: white; }
+.card { transition: opacity .3s; }
+.card.oculta { opacity: 0; pointer-events: none; }
+/* Contador de resultados DOM */
+#contador-resultados {
+  text-align: center; padding: 10px;
+  color: #555; font-size: 14px; font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <h1>Ponencias</h1>
+  <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="programa.html">Programa</a>
+    <a href="ponencias.html">Ponencias</a>
+    <a href="memoria.html">Memoria</a>
+    <a href="registro.php">Registro</a>
+    <a href="pagos.html">Pagos</a>
+  </nav>
+</header>
+
+<!-- Filtros con jQuery -->
+<div class="filtros">
+  <button class="activo" data-cat="todos">Todas</button>
+  <button data-cat="ia">Inteligencia Artificial</button>
+  <button data-cat="seguridad">Seguridad</button>
+  <button data-cat="computacion">Computación</button>
+</div>
+<div id="contador-resultados"></div>
+
+<section class="contenido">
+  <h2>Ponencias Destacadas</h2>
+  <div class="info" id="listaPonencias">
+
+    <div class="card" data-cat="ia"
+         data-titulo="Inteligencia Artificial en Medicina"
+         data-autor="Juan Pérez" data-inst="UNAM"
+         data-resumen="Exploración del uso de modelos de IA para diagnóstico temprano de enfermedades crónicas. Incluye casos de estudio en hospitales de México y España.">
+      <h3>Inteligencia Artificial en Medicina</h3>
+      <p>Autor: Juan Pérez</p>
+      <p><em>UNAM — IA</em></p>
+      <button class="btn ver-detalle">Ver detalle</button>
+    </div>
+
+    <div class="card" data-cat="seguridad"
+         data-titulo="Seguridad en Redes"
+         data-autor="Ana López" data-inst="IPN"
+         data-resumen="Análisis de vulnerabilidades en redes empresariales y estrategias de mitigación basadas en zero-trust architecture.">
+      <h3>Seguridad en Redes</h3>
+      <p>Autor: Ana López</p>
+      <p><em>IPN — Seguridad</em></p>
+      <button class="btn ver-detalle">Ver detalle</button>
+    </div>
+
+    <div class="card" data-cat="computacion"
+         data-titulo="Computación Cuántica"
+         data-autor="Carlos Ruiz" data-inst="Tec de Monterrey"
+         data-resumen="Introducción práctica a los algoritmos cuánticos y su impacto potencial en criptografía y optimización combinatoria.">
+      <h3>Computación Cuántica</h3>
+      <p>Autor: Carlos Ruiz</p>
+      <p><em>Tec de Monterrey — Computación</em></p>
+      <button class="btn ver-detalle">Ver detalle</button>
+    </div>
+
+    <div class="card" data-cat="ia"
+         data-titulo="Machine Learning en Finanzas"
+         data-autor="Sofía Herrera" data-inst="ITAM"
+         data-resumen="Modelos predictivos para la detección de fraudes bancarios usando técnicas de aprendizaje profundo y datos sintéticos.">
+      <h3>Machine Learning en Finanzas</h3>
+      <p>Autor: Sofía Herrera</p>
+      <p><em>ITAM — IA</em></p>
+      <button class="btn ver-detalle">Ver detalle</button>
+    </div>
+
+    <div class="card" data-cat="seguridad"
+         data-titulo="Ciberseguridad en IoT"
+         data-autor="Luis Morales" data-inst="UAM"
+         data-resumen="Evaluación de riesgos en dispositivos IoT del hogar inteligente y propuestas de hardening para entornos domésticos.">
+      <h3>Ciberseguridad en IoT</h3>
+      <p>Autor: Luis Morales</p>
+      <p><em>UAM — Seguridad</em></p>
+      <button class="btn ver-detalle">Ver detalle</button>
+    </div>
+
+    <div class="card" data-cat="computacion"
+         data-titulo="Cloud Computing Híbrido"
+         data-autor="Elena Vega" data-inst="TU Berlin"
+         data-resumen="Arquitecturas híbridas que combinan nubes públicas y privadas para optimizar costos y rendimiento en empresas medianas.">
+      <h3>Cloud Computing Híbrido</h3>
+      <p>Autor: Elena Vega</p>
+      <p><em>TU Berlin — Computación</em></p>
+      <button class="btn ver-detalle">Ver detalle</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal de detalle (DOM creado dinámicamente) -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" id="modalClose">✕</button>
+    <span class="modal-badge" id="modalCat"></span>
+    <h3 id="modalTitulo"></h3>
+    <p><strong>Autor:</strong> <span id="modalAutor"></span></p>
+    <p><strong>Institución:</strong> <span id="modalInst"></span></p>
+    <p id="modalResumen"></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Congreso Internacional</p>
+</footer>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+$(function() {
+
+  // ── Filtro jQuery ────────────────────────────
+  function actualizarContador() {
+    // DOM uso #2: actualizar texto del contador de resultados
+    var visibles = $('#listaPonencias .card:not(.oculta)').length;
+    document.getElementById('contador-resultados').textContent =
+      'Mostrando ' + visibles + ' ponencia' + (visibles !== 1 ? 's' : '');
+  }
+
+  $('.filtros button').on('click', function() {
+    var cat = $(this).data('cat');
+    $('.filtros button').removeClass('activo');
+    $(this).addClass('activo');
+
+    $('#listaPonencias .card').each(function() {
+      if (cat === 'todos' || $(this).data('cat') === cat) {
+        $(this).removeClass('oculta');
+      } else {
+        $(this).addClass('oculta');
+      }
+    });
+    actualizarContador();
+  });
+
+  actualizarContador(); // inicial
+
+  // ── Modal Ver Detalle (jQuery + DOM) ─────────
+  $(document).on('click', '.ver-detalle', function() {
+    var card = $(this).closest('.card');
+    $('#modalTitulo').text(card.data('titulo'));
+    $('#modalAutor').text(card.data('autor'));
+    $('#modalInst').text(card.data('inst'));
+    $('#modalResumen').text(card.data('resumen'));
+    $('#modalCat').text(card.data('cat').toUpperCase());
+    $('#modalOverlay').addClass('visible');
+  });
+
+  $('#modalClose, #modalOverlay').on('click', function(e) {
+    if (e.target === this) $('#modalOverlay').removeClass('visible');
+  });
+
+  // Cerrar con ESC
+  $(document).on('keydown', function(e) {
+    if (e.key === 'Escape') $('#modalOverlay').removeClass('visible');
+  });
+
+  // DOM uso #3: Marcar link activo en nav
+  document.querySelectorAll('.menu a').forEach(function(a) {
+    if (a.getAttribute('href') === 'ponencias.html') {
+      a.style.background = '#00bcd4';
+      a.style.borderRadius = '5px';
+    }
+  });
+});
+</script>
+</body>
+</html>

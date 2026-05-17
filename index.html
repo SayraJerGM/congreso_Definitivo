@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congreso Internacional de Tecnología 2026</title>
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+/* ── SLIDER / CARRUSEL con jQuery ── */
+.slider-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+  height: 340px;
+}
+.slider-wrap .slide {
+  display: none;
+  width: 100%;
+  height: 340px;
+  position: absolute;
+  top: 0; left: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 2px 2px 6px rgba(0,0,0,.8);
+  background-size: cover;
+  background-position: center;
+}
+.slider-wrap .slide.activo { display: flex; }
+.slide-s1 { background: linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%); }
+.slide-s2 { background: linear-gradient(135deg,#134e5e 0%,#71b280 100%); }
+.slide-s3 { background: linear-gradient(135deg,#642b73 0%,#c6426e 100%); }
+.slide h2 { font-size: 36px; margin: 0 0 10px; }
+.slide p  { font-size: 18px; margin: 0 0 18px; }
+.slider-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.25); color: white;
+  border: none; font-size: 28px; padding: 10px 16px;
+  cursor: pointer; border-radius: 6px; z-index: 10;
+  transition: background .2s;
+}
+.slider-btn:hover { background: rgba(0,188,212,.7); }
+.slider-prev { left: 12px; }
+.slider-next { right: 12px; }
+.slider-dots {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 10;
+}
+.dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(255,255,255,.45); cursor: pointer;
+  transition: background .2s;
+}
+.dot.activo { background: #00bcd4; }
+
+/* ── CONTADORES (JS libre) ── */
+.stats-band {
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.stat-item {
+  flex: 1; min-width: 150px;
+  padding: 30px 20px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.1);
+  color: white;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-size: 44px;
+  font-weight: bold;
+  color: #00bcd4;
+  display: block;
+  line-height: 1;
+}
+.stat-label { font-size: 13px; color: #aaa; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── Tooltip ponencias (DOM uso #3) ── */
+.card[data-tip] { position: relative; }
+.tooltip-box {
+  display: none;
+  position: absolute;
+  top: -48px; left: 50%; transform: translateX(-50%);
+  background: #222; color: #fff;
+  padding: 7px 14px; border-radius: 7px;
+  font-size: 13px; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  z-index: 20;
+  pointer-events: none;
+}
+.card[data-tip]:hover .tooltip-box { display: block; }
+
+/* Estilos errores validación */
+.campo-error { border-color: #e53935 !important; background: #fff5f5; }
+.msg-error { color: #c00; font-size: 12px; margin-top: 3px; display: block; }
+
+/* ── Anuncio DOM ── */
+#anuncio-top {
+  background: #00bcd4; color: #fff;
+  text-align: center; padding: 10px 20px;
+  font-size: 14px; font-weight: bold;
+  display: flex; justify-content: center; align-items: center; gap: 12px;
+}
+#anuncio-top button {
+  background: transparent; border: 1px solid white;
+  color: white; padding: 3px 10px; border-radius: 12px;
+  cursor: pointer; font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<!-- DOM uso #1: Anuncio dinámico insertado por JS -->
+<div id="anuncio-top" style="display:none;">
+  🎉 ¡Últimos días de inscripción anticipada! Descuento especial hasta el 30 de junio.
+  <button id="cerrar-anuncio">Cerrar ✕</button>
+</div>
+
+<header class="header">
+  <h1>Congreso Internacional de Tecnología 2026</h1>
+  <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="programa.html">Programa</a>
+    <a href="ponencias.html">Ponencias</a>
+    <a href="memoria.html">Memoria</a>
+    <a href="registro.php">Registro</a>
+    <a href="pagos.html">Pagos</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════
+     SLIDER / CARRUSEL con jQuery
+══════════════════════════════════════════ -->
+<div class="slider-wrap" id="miSlider">
+
+  <div class="slide slide-s1 activo">
+    <h2>🚀 Innovación &amp; Tecnología</h2>
+    <p>15 al 18 de Octubre 2026 • Centro de Convenciones</p>
+    <a class="btn" href="registro.php">Registrarse ahora</a>
+  </div>
+
+  <div class="slide slide-s2">
+    <h2>🤖 Inteligencia Artificial</h2>
+    <p>Talleres, conferencias y networking con expertos internacionales</p>
+    <a class="btn" href="programa.html">Ver programa</a>
+  </div>
+
+  <div class="slide slide-s3">
+    <h2>🎤 Presenta tu Ponencia</h2>
+    <p>Comparte tu investigación con la comunidad científica</p>
+    <a class="btn" href="registro.php?tipo=ponente">Ser ponente</a>
+  </div>
+
+  <button class="slider-btn slider-prev" id="btnPrev">&#10094;</button>
+  <button class="slider-btn slider-next" id="btnNext">&#10095;</button>
+
+  <div class="slider-dots" id="sliderDots">
+    <span class="dot activo" data-idx="0"></span>
+    <span class="dot"        data-idx="1"></span>
+    <span class="dot"        data-idx="2"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ESTADÍSTICAS — JS libre (contador.js)
+══════════════════════════════════════════ -->
+<div class="stats-band">
+  <div class="stat-item">
+    <span class="contador stat-num" data-target="500">0</span>
+    <div class="stat-label">Participantes esperados</div>
+  </div>
+  <div class="stat-item">
+    <span class="contador stat-num" data-target="48">0</span>
+    <div class="stat-label">Ponentes internacionales</div>
+  </div>
+  <div class="stat-item">
+    <span class="contador stat-num" data-target="4">0</span>
+    <div class="stat-label">Días de congreso</div>
+  </div>
+  <div class="stat-item">
+    <span class="contador stat-num" data-target="12">0</span>
+    <div class="stat-label">Talleres prácticos</div>
+  </div>
+</div>
+
+<!-- INFO CARDS -->
+<section class="info">
+  <div class="card" data-tip="Del 15 al 18 de Octubre 2026">
+    <div class="tooltip-box">Del 15 al 18 de Octubre 2026</div>
+    <h3>📅 Fechas</h3>
+    <p>15 al 18 de Octubre 2026</p>
+  </div>
+  <div class="card" data-tip="Ciudad de México, México">
+    <div class="tooltip-box">Ciudad de México, México</div>
+    <h3>📍 Sede</h3>
+    <p>Centro de Convenciones Tecnológico</p>
+  </div>
+  <div class="card" data-tip="48 expertos de todo el mundo">
+    <div class="tooltip-box">48 expertos de todo el mundo</div>
+    <h3>🎤 Ponentes</h3>
+    <p>Expertos internacionales en tecnología</p>
+  </div>
+  <div class="card">
+    <h3>💳 Pago</h3>
+    <img src="img/paypal.jpg" class="paypal" alt="PayPal">
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Congreso Internacional de Tecnología</p>
+</footer>
+
+<!-- jQuery desde CDN -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- ══════════════════════════════════════════
+     SLIDER jQuery
+══════════════════════════════════════════ -->
+<script>
+$(function() {
+  var slides   = $('.slide');
+  var dots     = $('.dot');
+  var total    = slides.length;
+  var actual   = 0;
+  var intervalo;
+
+  function irA(idx) {
+    slides.eq(actual).removeClass('activo').fadeOut(400);
+    dots.eq(actual).removeClass('activo');
+    actual = (idx + total) % total;
+    slides.eq(actual).addClass('activo').fadeIn(400);
+    dots.eq(actual).addClass('activo');
+  }
+
+  function autoPlay() {
+    intervalo = setInterval(function() { irA(actual + 1); }, 4500);
+  }
+
+  function resetAuto() {
+    clearInterval(intervalo);
+    autoPlay();
+  }
+
+  $('#btnNext').on('click', function() { irA(actual + 1); resetAuto(); });
+  $('#btnPrev').on('click', function() { irA(actual - 1); resetAuto(); });
+
+  dots.on('click', function() {
+    irA(parseInt($(this).data('idx')));
+    resetAuto();
+  });
+
+  // Swipe táctil con jQuery
+  var touchX = 0;
+  $('#miSlider').on('touchstart', function(e) {
+    touchX = e.originalEvent.touches[0].clientX;
+  }).on('touchend', function(e) {
+    var diff = touchX - e.originalEvent.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { diff > 0 ? irA(actual+1) : irA(actual-1); resetAuto(); }
+  });
+
+  autoPlay();
+});
+</script>
+
+<!-- JS libre: contadores animados -->
+<script src="js/contador.js"></script>
+
+<!-- ══════════════════════════════════════════
+     USOS DE DOM
+══════════════════════════════════════════ -->
+<script>
+// DOM uso #1: Mostrar anuncio dinámico en el banner superior
+(function() {
+  var anuncio = document.getElementById('anuncio-top');
+  if (anuncio) {
+    anuncio.style.display = 'flex';
+    document.getElementById('cerrar-anuncio').addEventListener('click', function() {
+      anuncio.style.display = 'none';
+    });
+  }
+})();
+
+// DOM uso #2: Cambiar texto del nav activo y agregar clase "activo"
+(function() {
+  var links = document.querySelectorAll('.menu a');
+  var actual = window.location.pathname.split('/').pop() || 'index.html';
+  links.forEach(function(a) {
+    var href = a.getAttribute('href');
+    if (href === actual || (actual === '' && href === 'index.html')) {
+      a.style.background = '#00bcd4';
+      a.style.borderRadius = '5px';
+      // Modificar texto con DOM
+      a.textContent = '▶ ' + a.textContent;
+    }
+  });
+})();
+
+// DOM uso #3: Agregar dinámicamente tooltips a las cards que tengan data-tip
+(function() {
+  var cards = document.querySelectorAll('.card[data-tip]');
+  cards.forEach(function(card) {
+    var existente = card.querySelector('.tooltip-box');
+    if (!existente) {
+      var tip = document.createElement('div');
+      tip.className = 'tooltip-box';
+      tip.textContent = card.getAttribute('data-tip');
+      card.insertBefore(tip, card.firstChild);
+    }
+    card.addEventListener('mouseenter', function() {
+      card.querySelector('.tooltip-box').style.display = 'block';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.querySelector('.tooltip-box').style.display = 'none';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
